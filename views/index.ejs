@@ -1,0 +1,40 @@
+<%- include("partials/header") %>
+
+<div class="posts-container">
+
+    <% if(posts.length === 0){ %>
+
+        <div class="empty-state">
+            <h2>No Posts Yet 📝</h2>
+            <p>Create your first blog post.</p>
+        </div>
+
+    <% } %>
+
+    <% posts.forEach(post => { %>
+
+        <div class="post-card">
+
+            <h2><%= post.title %></h2>
+
+            <p>
+                <%= post.content.substring(0,150) %>...
+            </p>
+
+            <div class="actions">
+                <a href="/post/<%= post.id %>">Read More</a>
+
+                <a href="/edit/<%= post.id %>">Edit</a>
+
+                <form action="/delete/<%= post.id %>" method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            </div>
+
+        </div>
+
+    <% }) %>
+
+</div>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,27 @@
+<%- include("partials/header") %>
+
+    <div class="editor-container">
+
+        <div class="editor-card">
+
+            <h2>Create New Post</h2>
+
+            <form action="/create" method="POST">
+
+                <input class="title-input" type="text" name="title" placeholder="Title" />
+
+                <textarea name="content" placeholder="What's on your mind today?" required></textarea>
+
+                <button type="submit">
+                    Publish Post 🚀
+                </button>
+
+            </form>
+
+
+        </div>
+       
+
+    </div>
+
+    <%- include("partials/footer") %>
